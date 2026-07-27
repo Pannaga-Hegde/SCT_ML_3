@@ -1,6 +1,6 @@
 # PetVision 🐾
 
-A high-performance, portfolio-quality AI image classification platform that identifies whether an uploaded image is a **Cat** or a **Dog** using a pre-trained **Support Vector Machine (SVM)** classifier. 
+A high-performance, portfolio-quality image classification platform that identifies whether an uploaded image is a **Cat** or a **Dog** using a pre-trained **Support Vector Machine (SVM)** classifier. 
 
 This repository contains the complete full-stack codebase, consisting of a **Flask API** backend and a **React + Vite + Tailwind CSS** frontend, designed with a modern gradient interface and smooth micro-animations.
 
