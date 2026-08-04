@@ -46,17 +46,34 @@ PetVision provides an elegant user interface to interact with classic Machine Le
 
 ## Architecture
 
+## Architecture
+
 ```mermaid
-graph TD
-    User([User]) -->|Uploads Image| ReactFrontend[React + Vite Frontend]
-    ReactFrontend -->|POST /predict| FlaskBackend[Flask API Backend]
-    FlaskBackend -->|Decode Bytes| CV2[OpenCV Image Processing]
-    CV2 -->|Resize 64x64 & Grayscale| Flatten[1D Feature Flattening]
-    Flatten -->|Transform Features| Scaler[StandardScaler]
-    Scaler -->|Hyperplane Decision| SVM[SVM Classifier]
-    SVM -->|Compute signed boundary distance| Confidence[Confidence Mapping]
-    Confidence -->|JSON response| ReactFrontend
-    ReactFrontend -->|Update history state| LocalStorage[(Local Storage)]
+flowchart LR
+    User([User])
+
+    React[React + Vite]
+
+    Flask[Flask Backend]
+
+    OpenCV[OpenCV]
+
+    HOG[HOG Features]
+
+    Scaler[StandardScaler]
+
+    SVM[SVM Model]
+
+    Result[Prediction]
+
+    User --> React
+    React --> Flask
+    Flask --> OpenCV
+    OpenCV --> HOG
+    HOG --> Scaler
+    Scaler --> SVM
+    SVM --> Result
+    Result --> React
 ```
 
 ---
